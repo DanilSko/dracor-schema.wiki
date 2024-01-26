@@ -17,11 +17,11 @@ from lxml import etree
 with open('somefilename.xml') as some_xml:
     doc = etree.parse(some_xml)
 # reading the dracor RNG schema against which to validate
-with open('schema.rng') as schema:
+with open('dracor.rng') as schema:
     relaxng_doc = etree.parse(schema)
 relaxng = etree.RelaxNG(relaxng_doc)
 relaxng.validate(doc)
 log = relaxng.error_log
 print(log)
 ```
-NB schema.rng should be in the working directory
+NB dracor.rng should be in the working directory ![download here](dracor.rng)
