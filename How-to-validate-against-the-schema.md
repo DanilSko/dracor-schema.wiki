@@ -24,4 +24,4 @@ relaxng.validate(doc)
 log = relaxng.error_log
 print(log)
 ```
-NB dracor.rng should be in the working directory [download here](dracor.rng)
+NB dracor.rng should be in the working directory [download here](https://dracor.org/schema.rng)
