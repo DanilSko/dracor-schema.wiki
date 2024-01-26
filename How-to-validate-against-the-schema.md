@@ -9,3 +9,19 @@ So you have a TEI XML and want to check if its ready for DraCor:
 
 ## With Python
 
+```
+#!/usr/bin/env python
+# coding: utf-8
+from lxml import etree
+# reading the XML
+with open('somefilename.xml') as some_xml:
+    doc = etree.parse(some_xml)
+# reading the dracor RNG schema against which to validate
+with open('schema.rng') as schema:
+    relaxng_doc = etree.parse(schema)
+relaxng = etree.RelaxNG(relaxng_doc)
+relaxng.validate(doc)
+log = relaxng.error_log
+print(log)
+```
+NB schema.rng should be in the working directory
