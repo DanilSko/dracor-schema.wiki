@@ -32,7 +32,7 @@ def validate_xml(xml_file, rng_schema):
         print(f"Error parsing RNG schema: {str(e)}")
 
 # Example usage
-xml_file_path = "ger000671-stramm-sancta-susanna.tei.xml"
+xml_file_path = "someteifile.xml"
 rng_schema_path = "schema.rng"
 
 validate_xml(xml_file_path, rng_schema_path)
