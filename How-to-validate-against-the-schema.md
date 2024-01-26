@@ -20,8 +20,12 @@ with open('somefilename.xml') as some_xml:
 with open('schema.rng') as schema:
     relaxng_doc = etree.parse(schema)
 relaxng = etree.RelaxNG(relaxng_doc)
-relaxng.validate(doc)
+if relaxng.validate(doc):
+    print('valid')
+else:
+    print('Invalid')
 log = relaxng.error_log
+print('Errors:')
 print(log)
 ```
 NB schema.rng should be in the working directory ([download here](https://dracor.org/schema.rng))
