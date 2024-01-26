@@ -10,22 +10,31 @@ So you have a TEI XML and want to check if its ready for DraCor. Typically if yo
 ## With Python
 
 ```
-#!/usr/bin/env python
-# coding: utf-8
 from lxml import etree
-# reading the XML
-with open('somefilename.xml') as some_xml:
-    doc = etree.parse(some_xml)
-# reading the dracor RNG schema against which to validate
-with open('schema.rng') as schema:
-    relaxng_doc = etree.parse(schema)
-relaxng = etree.RelaxNG(relaxng_doc)
-if relaxng.validate(doc):
-    print('valid')
-else:
-    print('Invalid')
-log = relaxng.error_log
-print('Errors:')
-print(log)
+
+def validate_xml(xml_file, rng_schema):
+    try:
+        xml_doc = etree.parse(xml_file)
+        rng_doc = etree.parse(rng_schema)
+        rng_validator = etree.RelaxNG(rng_doc)
+
+        if rng_validator.validate(xml_doc):
+            print(f"{xml_file} is valid against {rng_schema}")
+        else:
+            print(f"{xml_file} is not valid against {rng_schema}")
+            print("Validation errors:")
+            for error in rng_validator.error_log:
+                print(f"  Line {error.line}, Column {error.column}: {error.message}")
+
+    except etree.XMLSyntaxError as e:
+        print(f"Error parsing XML file: {str(e)}")
+    except etree.XMLSchemaError as e:
+        print(f"Error parsing RNG schema: {str(e)}")
+
+# Example usage
+xml_file_path = "ger000671-stramm-sancta-susanna.tei.xml"
+rng_schema_path = "schema.rng"
+
+validate_xml(xml_file_path, rng_schema_path)
 ```
 NB schema.rng should be in the working directory ([download here](https://dracor.org/schema.rng))
