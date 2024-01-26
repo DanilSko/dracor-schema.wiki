@@ -1,4 +1,4 @@
-So you have a TEI XML and want to check if its ready for DraCor:
+So you have a TEI XML and want to check if its ready for DraCor. Typically if your DraCor corpus is already on dracor github, the automatic validation action would be initiated with each pus. But if for some reason you want to check on your own, here are two ways:
 
 ## With Oxygen
 
