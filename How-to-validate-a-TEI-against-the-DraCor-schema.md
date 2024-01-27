@@ -8,6 +8,7 @@ So you have a TEI XML and want to check if its ready for DraCor. Typically if yo
 1. If 'Validation successful', you're good to go. If 'Validation failed', check the validation errors in the 'Results' submenu. ![pic](https://raw.githubusercontent.com/DanilSko/mytestrepo/master/Screenshot%202024-01-26%20at%2018.13.55.png)
 
 ## With Python
+first install the lxml library (e.g. with `pip install lxml`). Then execute this code
 
 ```
 from lxml import etree
@@ -37,4 +38,5 @@ rng_schema_path = "schema.rng"
 
 validate_xml(xml_file_path, rng_schema_path)
 ```
-NB schema.rng should be in the working directory ([download here](https://dracor.org/schema.rng))
+[schema.rng](https://dracor.org/schema.rng)) should be in the working directory (or alter the 'rng_schema_path' variable if it's somewhere else)
+someteifile.xml should be in the working directory (or alter the 'xml_file_path' variable)
