@@ -38,5 +38,5 @@ rng_schema_path = "schema.rng"
 
 validate_xml(xml_file_path, rng_schema_path)
 ```
-[schema.rng](https://dracor.org/schema.rng)) should be in the working directory (or alter the 'rng_schema_path' variable if it's somewhere else)
+[schema.rng](https://dracor.org/schema.rng) should be in the working directory (or alter the 'rng_schema_path' variable if it's somewhere else)
 someteifile.xml should be in the working directory (or alter the 'xml_file_path' variable)
